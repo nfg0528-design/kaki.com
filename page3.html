@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Bubble Messages</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Itim', cursive, sans-serif;
+  background: #ffe9f4;
+  overflow: hidden;
+}
+
+/* ---------- หน้าเดียว ---------- */
+#page2 {
+  position: absolute;
+  inset: 0;
+  background: url("1.gif") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card2 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  width: 1000px;
+  max-width: 75%;
+  height: 600px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  position: relative;
+  z-index: 1;
+}
+
+/* Left */
+.left { position: relative; background:#f5f5f5; }
+.left img { width: 100%; height: 100%; object-fit: cover; }
+.overlay {
+  position: absolute; top: 20px; left: 20px;
+  background: rgba(255,255,255,0.9);
+  padding: 8px 14px; border-radius: 12px;
+  font-weight: bold; font-size: 18px;
+}
+.actions {
+  position: absolute; bottom: 20px; left: 20px;
+  background: #fff;
+  padding: 8px 20px;
+  border-radius: 20px;
+  display: flex; gap: 25px;
+}
+.btn { cursor: pointer; font-size: 16px; }
+.btn:active { transform: scale(1.2); }
+
+/* Right */
+.right { padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+.section label { font-size: 13px; color: #666; }
+.section p { font-weight: bold; margin: 4px 0 10px; }
+
+.tags { display: flex; gap: 8px; }
+.tags span {
+  background: #eee; padding: 4px 12px;
+  border-radius: 12px; font-size: 12px;
+}
+
+.highlight { color: #ff2fa6; font-weight: bold; }
+
+/* Player */
+.player {
+  background: #fafafa;
+  padding: 10px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+/* ✅ เพิ่ม (ไม่แก้ของเดิม) */
+.screen {
+  background: #ddd;
+  height: 80px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* รูปปก */
+.cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* ชื่อเพลง */
+.songName {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  background: rgba(0,0,0,0.4);
+}
+
+/* ตัวหนังสือวิ่ง */
+.songName span {
+  display: inline-block;
+  color: #fff;
+  padding-left: 100%;
+  white-space: nowrap;
+  animation: runText 8s linear infinite;
+}
+
+@keyframes runText {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+.controls { display: flex; justify-content: space-around; font-size: 18px; cursor: pointer; }
+
+/* ฟอง */
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  animation: floatUp linear forwards;
+  cursor: pointer;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9),
+    rgba(255,182,193,0.3), rgba(173,216,230,0.2), rgba(255,255,255,0));
+  border: 2px solid rgba(255,255,255,0.6);
+  z-index: 9999;
+}
+@keyframes floatUp {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-120vh); }
+}
+
+.pop { animation: popAnim 0.6s forwards; }
+@keyframes popAnim { to { transform: scale(1.5); opacity: 0; } }
+
+.msgBox {
+  position: absolute;
+  padding: 8px 14px;
+  border-radius: 18px;
+  background: #fff;
+  color: #ff2d55;
+  font-weight: bold;
+  font-size: 14px;
+  animation: msgAnim 2s forwards;
+  z-index: 10000;
+}
+@keyframes msgAnim {
+  0% { opacity: 0; transform: translateY(0); }
+  20% { opacity: 1; transform: translateY(-20px); }
+  100% { opacity: 0; transform: translateY(-60px); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="page2">
+  <div class="card2">
+    <div class="left">
+      <img src="6.jpg">
+      <div class="overlay"> Anniversary ❤️</div>
+
+      <div class="actions">
+        <div class="btn" id="btnLike">❤️ <span id="likeCount">75</span></div>
+        <div class="btn" id="btnStar">⭐ <span id="starCount">4</span></div>
+        <div class="btn" id="btnBell">🔔 <span id="bellCount">0</span></div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="section"><label>Our Anniversary</label><p>3 August 20024</p></div>
+      <div class="section"><label>First Met</label><p>17 November 2024</p></div>
+      <div class="section"><label>Things you like</label><p>Shabu , Sushi</p></div>
+      <div class="section"><label></label><p><span class="highlight">Together Since 2024 - Present</span> </p></div>
+
+      <div class="player">
+        <!-- ✅ เพิ่มตรงนี้ -->
+        <div class="screen">
+          <img src="5.jpg" class="cover">
+          <div class="songName">
+            <span>💖 You’re the reason behind my smile 💖</span>
+          </div>
+        </div>
+
+        <audio id="song" src="9 นาฬิกา.mp4"></audio>
+        <div class="controls">
+          <span id="playBtn">▶</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* --- เพลง --- */
+const song=document.getElementById("song");
+const playBtn=document.getElementById("playBtn");
+playBtn.onclick=()=>{
+  if(song.paused){ song.play(); playBtn.textContent="⏸"; }
+  else { song.pause(); playBtn.textContent="▶"; }
+};
+
+/* ❤️ */
+let likeCount = 75;
+const btnLike = document.getElementById("btnLike");
+const likeText = document.getElementById("likeCount");
+btnLike.onclick = () => {
+  likeCount++;
+  likeText.textContent = likeCount;
+};
+
+/* ⭐ */
+let starCount = 4;
+const btnStar = document.getElementById("btnStar");
+const starText = document.getElementById("starCount");
+btnStar.onclick = () => {
+  starCount++;
+  starText.textContent = starCount;
+};
+
+/* 🔔 */
+let bellCount = 0;
+const btnBell = document.getElementById("btnBell");
+const bellText = document.getElementById("bellCount");
+btnBell.onclick = () => {
+  bellCount++;
+  bellText.textContent = bellCount;
+};
+
+/* --- ฟอง --- */
+const messages=[
+ "❤️ You are my love forever",
+ "💘 My heart is yours",
+ "✨ You are my universe",
+ "😘 I love you endlessly"
+];
+
+function makeBubble(){
+  const bubble=document.createElement("div");
+  bubble.className="bubble";
+
+  const size=60+Math.random()*70;
+  bubble.style.width=bubble.style.height=size+"px";
+  bubble.style.left=Math.random()*(window.innerWidth-100)+"px";
+  bubble.style.bottom="-110px";
+  bubble.style.animationDuration=(6+Math.random()*6)+"s";
+
+  bubble.onclick=()=>{
+    const rect=bubble.getBoundingClientRect();
+    bubble.classList.add("pop");
+
+    const msg=document.createElement("div");
+    msg.className="msgBox";
+    msg.textContent=messages[Math.floor(Math.random()*messages.length)];
+    msg.style.left=rect.left+"px";
+    msg.style.top=rect.top+"px";
+
+    document.body.appendChild(msg);
+
+    setTimeout(()=>msg.remove(),2000);
+    setTimeout(()=>bubble.remove(),600);
+  };
+
+  document.body.appendChild(bubble);
+}
+
+makeBubble(); // ✅ ให้ขึ้นทันที
+setInterval(makeBubble,700);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Password Cute</title>
+<link href="https://fonts.googleapis.com/css2?family=Itim&display=swap"rel="stylesheet">
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:'Itim', cursive;
+}
+body{
+    margin:0;
+    background:url("1.gif") center/cover no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+.container{
+    width:390px;
+    text-align:center;
+    padding:30px 25px;
+    
+    /* เพิ่มกรอบ UI */
+    background:rgba(255,255,255,0.75);
+    border:2px solid rgba(255,255,255,0.9);
+    border-radius:30px;
+    box-shadow:0 10px 30px rgba(236, 22, 22, 0.15);
+    backdrop-filter:blur(10px);
+}
+.profile{
+    width:140px;
+    height:140px;
+    border:2px solid #ff9acb;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:20px;
+}
+h2{
+    margin-bottom:20px;
+    color:#ff5c9a;
+}
+
+/* จุดรหัส */
+.dots{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin-bottom:22px;
+}
+.dot{
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#4b4b4b;
+    transition:0.2s;
+}
+.dot.active{
+    background:#ffb8e7;
+}
+
+/* แป้นตัวเลข */
+.keypad{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+button{
+    height:62px;
+    border:none;
+    border-radius:14px;
+    font-size:28px;
+    background:#ffffff;
+    cursor:pointer;
+    transition:0.2s;
+}
+button:hover{
+    transform:scale(1.03);
+}
+.empty{
+    background:transparent;
+    cursor:default;
+}
+.empty{
+    background:transparent;
+    cursor:default;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <img src="2.jpg" class="profile">
+    <h2>ลองใส่รหัสสิ 😜</h2>
+
+    <div class="dots">
+        <div class="dot" id="dot1"></div>
+        <div class="dot" id="dot2"></div>
+        <div class="dot" id="dot3"></div>
+        <div class="dot" id="dot4"></div>
+    </div>
+
+    <div class="keypad">
+        <button onclick="addNumber('1')">1</button>
+        <button onclick="addNumber('2')">2</button>
+        <button onclick="addNumber('3')">3</button>
+        <button onclick="addNumber('4')">4</button>
+        <button onclick="addNumber('5')">5</button>
+        <button onclick="addNumber('6')">6</button>
+        <button onclick="addNumber('7')">7</button>
+        <button onclick="addNumber('8')">8</button>
+        <button onclick="addNumber('9')">9</button>
+        <button onclick="removeNumber()">⌫</button>
+        <button onclick="addNumber('0')">0</button>
+        <button class="empty"></button>
+    </div>
+</div>
+
+<script>
+let password = "";
+const correctPassword = "1234";
+
+function updateDots(){
+    for(let i=1;i<=4;i++){
+        document.getElementById("dot"+i).classList.remove("active");
+    }
+    for(let i=0;i<password.length;i++){
+        document.getElementById("dot"+(i+1)).classList.add("active");
+    }
+}
+
+function addNumber(num){
+    if(password.length < 4){
+        password += num;
+        updateDots();
+
+        // ครบ 4 ตัวเช็คอัตโนมัติ
+        if(password.length === 4){
+            setTimeout(checkPassword, 200);
+        }
+    }
+}
+
+function removeNumber(){
+    password = password.slice(0,-1);
+    updateDots();
+}
+
+function checkPassword(){
+    if(password === correctPassword){
+        window.location.href = "page2.html";
+    }else{
+        window.location.href = "wrong.html";
+    }
+}
+</script>
+
+</body>
+</html>
